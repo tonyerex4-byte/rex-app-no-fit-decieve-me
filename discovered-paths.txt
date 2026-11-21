@@ -1,0 +1,5 @@
+/api/apps/
+/assets/r3x-logo-xCsJTfjU.png
+/guides
+/guides/${e.slug}
+/guides/:slug

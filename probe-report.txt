@@ -1,0 +1,88 @@
+﻿STATUS: 200
+HTML LENGTH: 8208
+---HTML HEAD---
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <link href="/logo.png" rel="icon" type="image/png"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <meta content="#05070a" name="theme-color"/>
+  <meta content="R3X Chat is a futuristic AI assistant for writing, learning and creating — with original, plain-language guides on prompting, study, work and AI privacy." name="description"/>
+  <link href="https://rexai.base44.app/" rel="canonical"/>
+  <meta content="index, follow" name="robots"/>
+  <meta content="db53199face4ee39cf3b70c1707c0ef8" name="monetag"/>
+  <meta content="content=yes" name="mobile-web-app-capable"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="R3X Chat" name="apple-mobile-web-app-title"/>
+  <meta content="R3X Chat — Your Futuristic AI Companion" property="og:title"/>
+  <meta content="Ask R3X anything — ideas, explanations, writing, code. Free daily usage, premium unlimited pass." property="og:description"/>
+  <meta content="/logo.png" property="og:image"/>
+  <meta content="https://rexai.base44.app/" property="og:url"/>
+  <meta content="website" property="og:type"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="R3X Chat — Your Futuristic AI Companion" name="twitter:title"/>
+  <meta content="Ask R3X anything, then read practical guides on how to use AI well." name="twitter:description"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <title>
+   R3X Chat — Your Futuristic AI Companion
+  </title>
+  <script crossorigin="" src="/assets/index-Cx1iWovQ.js" type="module">
+  </script>
+  <link crossorigin="" href="/assets/index-j50CbZOz.css" rel="stylesheet"/>
+  <script type="module">
+   if (window.self === window.top) {
+  let lastPath = "";
+  // The visitor's analytics_storage choice from window.__b44Consent; null until one is known.
+  let consentGranted = null;
+  function getPageNameFromPath(path) {
+    const segments = path.split("/").filter(Boolean);
+    return segments[0] || null;
+  }
+  // Same rules as @base44/sdk analytics. Read on every send: the server sets the meta.
+  function analyticsMode() {
+    const meta = document.querySelector('meta[name="base44-analytics"]');
+    return meta ? meta.getAttribute("content") : null;
+  }
+  function deniedBefore() {
+    try {
+      return window.localStorage.getItem("base44_analytics_denied") === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+  function mayTrack() {
+    const mode = analyticsMode();
+    if (mode === "off") return false;
+    if (mode === "consent") return consentGranted === true;
+    if (mode === "on") return consentGranted === null ? !deniedBefore() : consentGranted;
+    return true;
+  }
+  function trackPageView() {
+    if (!mayTrack()) return;
+    const path = window.location.pathname;
+    if (path === lastPath) return;
+    lastPath = path;
+    const pageName = getPageNameFromPath(path) || "home";
+    const appId = "6ad27ad6dffbb2cd3c30ef6a";
+    if (!appId) return;
+    fetch(`/api/app-logs/${appId}/log-user-in-app/${pageName}`, {
+      method: "POST",
+    }).catch(() => {});
+  }
+  const originalPushState = history.pushState.bind(history);
+  history.pushState = function (...args) {
+    originalPushState(...args);
+    trackPageView();
+  };
+  const originalReplaceState = history.replaceState.bind(history);
+  history.replaceState = function (...args) {
+    originalReplaceState(...args);
+    trackPageView();
+  };
+  window.addEventListener("popstate", trackPageView);
+  // A module script runs after the head's classic scripts, so the listener exists by
